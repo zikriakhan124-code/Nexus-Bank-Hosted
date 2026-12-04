@@ -1,6 +1,6 @@
 import { auth } from "./firebase.js";
 
-const LOAN_API_URL = "http://127.0.0.1:8000";
+const LOAN_API_URL = "https://foods-leaders-bull-journalists.trycloudflare.com";
 let activeLoanApplicationId = null;
 
 function loanAddMessage(message, sender = "assistant") {

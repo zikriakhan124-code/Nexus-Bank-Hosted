@@ -15,7 +15,7 @@ import {
     setDoc
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = "https://foods-leaders-bull-journalists.trycloudflare.com";
 
 // ==================================================
 // DOM ELEMENTS
