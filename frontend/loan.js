@@ -1,6 +1,5 @@
 import { auth } from "./firebase.js";
-
-const LOAN_API_URL = "https://foods-leaders-bull-journalists.trycloudflare.com";
+const LOAN_API_URL = "https://dxebr-39-46-236-8.free.pinggy.net";
 let activeLoanApplicationId = null;
 
 function loanAddMessage(message, sender = "assistant") {
