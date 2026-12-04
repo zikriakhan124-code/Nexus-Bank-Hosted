@@ -1,0 +1,408 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5b800">
+
+    <title>AI Banking Employee</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+</head>
+
+<body>
+
+    <!-- LOGIN / REGISTRATION -->
+    <section id="auth-section" class="auth-screen">
+
+        <div class="auth-card">
+
+            <div class="brand-icon">✦</div>
+
+            <h1>AI Banking Employee</h1>
+
+            <p class="auth-subtitle">
+                Your personal intelligent banking assistant
+            </p>
+
+            <div class="auth-tabs">
+
+                <button
+                    type="button"
+                    class="auth-tab active"
+                    id="login-tab"
+                >
+                    Login
+                </button>
+
+                <button
+                    type="button"
+                    class="auth-tab"
+                    id="register-tab"
+                >
+                    Create account
+                </button>
+
+            </div>
+
+
+            <!-- LOGIN FORM -->
+            <form id="login-form">
+
+                <label for="login-email">Email address</label>
+
+                <input
+                    type="email"
+                    id="login-email"
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                    required
+                >
+
+                <label for="login-password">Password</label>
+
+                <input
+                    type="password"
+                    id="login-password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button type="submit" class="primary-button">
+                    Sign in
+                </button>
+
+            </form>
+
+
+            <!-- REGISTRATION FORM -->
+            <form id="register-form" hidden>
+
+                <label for="register-name">Full name</label>
+
+                <input
+                    type="text"
+                    id="register-name"
+                    placeholder="Your full name"
+                    autocomplete="name"
+                    required
+                >
+
+                <label for="register-email">Email address</label>
+
+                <input
+                    type="email"
+                    id="register-email"
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                    required
+                >
+
+                <label for="register-password">Password</label>
+
+                <input
+                    type="password"
+                    id="register-password"
+                    placeholder="Minimum 6 characters"
+                    autocomplete="new-password"
+                    minlength="6"
+                    required
+                >
+
+                <button type="submit" class="primary-button">
+                    Create account
+                </button>
+
+            </form>
+
+
+            <p
+                id="auth-message"
+                class="auth-message"
+                role="status"
+                aria-live="polite"
+            ></p>
+
+            <p class="auth-note">
+                Academic demonstration · Simulated banking services
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- MAIN APPLICATION -->
+    <section id="dashboard" class="app-layout" hidden>
+
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+
+                <div class="brand-icon small">✦</div>
+
+                <div>
+                    <h2>AI Banking</h2>
+                    <span>INTELLIGENT ASSISTANT</span>
+                </div>
+
+            </div>
+
+
+            <!-- NEW CHAT -->
+            <button
+                type="button"
+                id="new-chat-button"
+                class="new-chat-button"
+            >
+                <span>＋</span>
+                New conversation
+            </button>
+
+
+            <!-- BANKING SERVICES -->
+            <div class="sidebar-section">
+
+                <p class="sidebar-label">
+                    BANKING SERVICES
+                </p>
+
+                <button
+                    type="button"
+                    class="sidebar-action"
+                    data-prompt="I want to open a new bank account."
+                >
+                    <span class="service-icon">＋</span>
+                    Account Opening
+                </button>
+
+                <button
+                    type="button"
+                    class="sidebar-action"
+                    data-prompt="I want to check my account balance."
+                >
+                    <span class="service-icon">▤</span>
+                    Balance Inquiry
+                </button>
+
+                <button
+                    type="button"
+                    class="sidebar-action"
+                    data-prompt="I want to complete my KYC verification."
+                >
+                    <span class="service-icon">✓</span>
+                    KYC Verification
+                </button>
+
+                <button
+                    type="button"
+                    class="sidebar-action"
+                    data-prompt="I want to transfer funds."
+                >
+                    <span class="service-icon">⇄</span>
+                    Fund Transfer
+                </button>
+
+                <button
+                    type="button"
+                    class="sidebar-action"
+                    data-prompt="I want to apply for a loan."
+                >
+                    <span class="service-icon">▧</span>
+                    Loan Application
+                </button>
+
+            </div>
+
+
+            <!-- USER PROFILE -->
+            <div class="sidebar-bottom">
+
+                <div class="user-profile">
+
+                    <div class="avatar" id="user-avatar">
+                        U
+                    </div>
+
+                    <div class="user-details">
+                        <strong id="customer-name">Customer</strong>
+                        <span>Personal Banking</span>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="logout-button"
+                        class="logout-button"
+                        title="Logout"
+                        aria-label="Logout"
+                    >
+                        ↪
+                    </button>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- CHAT AREA -->
+        <main class="chat-area">
+
+
+            <!-- HEADER -->
+            <header class="chat-header">
+
+                <div>
+
+                    <h2>Banking Assistant</h2>
+
+                    <p>
+                        <span class="online-dot"></span>
+                        Assistant available
+                    </p>
+
+                </div>
+
+                <div class="header-tag">
+                    AI POWERED BANKING
+                </div>
+
+            </header>
+
+
+            <!-- CHAT CONTENT -->
+            <div class="chat-content" id="chat-content">
+
+
+                <!-- WELCOME SCREEN -->
+                <div class="welcome-panel" id="welcome-panel">
+
+                    <div class="welcome-symbol">✦</div>
+
+                    <p class="eyebrow">
+                        YOUR DIGITAL BANKING PARTNER
+                    </p>
+
+                    <h1>
+                        How can I help you
+                        <br>
+                        <span>today?</span>
+                    </h1>
+
+                    <p class="welcome-description">
+                        I'm your AI Banking Employee. Ask me about your account,
+                        transfers, verification or loan applications.
+                    </p>
+
+
+                    <!-- QUICK ACTIONS -->
+                    <div class="quick-actions">
+
+                        <button
+                            type="button"
+                            class="quick-card"
+                            data-prompt="I want to open a new bank account."
+                        >
+                            <span class="quick-icon">＋</span>
+                            <strong>Open an account</strong>
+                            <small>Start your banking journey</small>
+                        </button>
+
+                        <button
+                            type="button"
+                            class="quick-card"
+                            data-prompt="I want to check my account balance."
+                        >
+                            <span class="quick-icon">▤</span>
+                            <strong>Check balance</strong>
+                            <small>View your account balance</small>
+                        </button>
+
+                        <button
+                            type="button"
+                            class="quick-card"
+                            data-prompt="I want to transfer funds."
+                        >
+                            <span class="quick-icon">⇄</span>
+                            <strong>Transfer funds</strong>
+                            <small>Send money to an account</small>
+                        </button>
+
+                        <button
+                            type="button"
+                            class="quick-card"
+                            data-prompt="I want to apply for a loan."
+                        >
+                            <span class="quick-icon">▧</span>
+                            <strong>Apply for a loan</strong>
+                            <small>Explore loan applications</small>
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CHAT MESSAGES -->
+                <div
+                    id="chat-messages"
+                    class="chat-messages"
+                    aria-live="polite"
+                ></div>
+
+            </div>
+
+
+            <!-- MESSAGE COMPOSER -->
+            <div class="composer-area">
+
+                <form id="chat-form" class="chat-composer">
+
+                    <textarea
+                        id="chat-input"
+                        placeholder="Message your banking assistant..."
+                        autocomplete="off"
+                        aria-label="Message your banking assistant"
+                        rows="1"
+                        required
+                    ></textarea>
+
+                    <button
+                        type="submit"
+                        id="send-button"
+                        aria-label="Send message"
+                    >
+                        ➤
+                    </button>
+
+                </form>
+
+                <p class="composer-disclaimer">
+                    AI Banking Employee · Academic prototype · Simulated banking environment
+                </p>
+
+            </div>
+
+        </main>
+
+    </section>
+
+
+    <!-- APPLICATION JAVASCRIPT -->
+    <script type="module" src="app.js"></script>
+
+</body>
+</html>
