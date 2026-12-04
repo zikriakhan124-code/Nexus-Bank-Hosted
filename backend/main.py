@@ -74,19 +74,17 @@ if not logger.handlers:
 # 3. FIREBASE INITIALIZATION
 # ==================================================
 
-cred_path = BASE_DIR / "firebase-credentials.json"
+firebase_credentials_json = os.getenv("FIREBASE_CREDENTIALS_JSON", "").strip()
 
-if not cred_path.exists():
-    raise FileNotFoundError(
-        "firebase-credentials.json not found in backend folder."
-    )
+if not firebase_credentials_json:
+    raise RuntimeError("FIREBASE_CREDENTIALS_JSON environment variable is missing.")
 
 if not firebase_admin._apps:
-    cred = credentials.Certificate(str(cred_path))
+    firebase_credentials = json.loads(firebase_credentials_json)
+    cred = credentials.Certificate(firebase_credentials)
     firebase_admin.initialize_app(cred)
 
 db = firestore.client()
-
 
 # ==================================================
 # 4. FASTAPI APPLICATION
